@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Isabel 💜</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* CORAZONES */
+.heart {
+    position: fixed;
+    top: -10px;
+    font-size: 20px;
+    animation: fall linear infinite;
+    color: red;
+}
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+    }
+}
+
+/* BOTONES */
+button {
+    padding: 15px 30px;
+    font-size: 20px;
+    border-radius: 15px;
+    border: none;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+button:hover {
+    transform: scale(1.1);
+}
+
+/* SECCIONES */
+#inicio, #amor, #casi {
+    display: none;
+    min-height: 200vh;
+    padding-top: 50px;
+}
+
+/* TE AMO */
+#teamo {
+    font-family: "Bahnschrift SemiBold", Arial;
+    font-size: 80px;
+    color: pink;
+    text-shadow: 3px 3px 0 black;
+}
+
+/* MENSAJE ISABEL */
+#mensajeIsa {
+    font-family: "Bradley Hand ITC", cursive;
+    font-size: 35px;
+    color: white;
+    max-width: 800px;
+    margin: auto;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSICA -->
+<audio id="musica" autoplay loop>
+    <source src="yoko.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PANTALLA INICIAL -->
+<div id="inicio">
+    <h1>Isabel... ¿Quieres ser mi San Valentín? 💕</h1>
+    <p>Baja para responder 👇</p>
+
+    <div style="margin-top:800px;">
+        <button onclick="obvio()">Obvio que sí 😍</button>
+        <button onclick="si()">Sí 🥰</button>
+    </div>
+</div>
+
+<!-- PANTALLA AMOR (MORADA) -->
+<div id="amor" style="background: purple; color:white;">
+    <h1 id="teamo">TE AMO ISA 💜</h1>
+
+    <!-- SNOOPY -->
+    <img src="snoopy.png" width="300"><br><br>
+
+    <div id="mensajeIsa">
+        Isabel, eres una persona muuuy especial en mi vida.  
+        Es tanto lo que has generado en mí que todos los 
+		días espero al momento de poder verte, es cuando me 
+		siento completo, estas siempre en mi cabeza, espero y 
+		eso no te canse, porque espero y estes mucho tiempo en 
+		ella, no hay palabras que puedan explicar todo lo que 
+		me haces sentir, es por ello por lo que procuro demostrarlo 
+		mediante actos y puedas notar lo mucho que te amo, y lo 
+		importante que eres para mí, espero y dures mucho en mi 
+		vida, conchita de vainilla, como diría alguien que me 
+		gusta mucho, te quiero un chilango.
+		Esto es un pequeño presente que quiero darte, y espero 
+		te guste mucho.
+		Gracias por estar conmigo, por tu sonrisa, por tu forma de ser.  
+        Te amo muchísimo, quiero y espero compartir muchos momentos contigo 💕
+    </div>
+
+    <br><br>
+    <button onclick="volver()">Volver al inicio</button>
+</div>
+
+<!-- PANTALLA CASI (ROJA) -->
+<div id="casi" style="background: red; color:white;">
+    <h1>¿Por qué no le diste a "Obvio que sí"? 😢</h1>
+
+    <img src="regano.png" width="300"><br><br>
+
+    <button onclick="volver()">Volver para elegir Obvio que sí</button>
+</div>
+
+<!-- SCRIPT -->
+<script>
+const params = new URLSearchParams(window.location.search);
+
+if (params.get("amor")) {
+    document.getElementById("inicio").style.display = "none";
+    document.getElementById("amor").style.display = "block";
+}
+
+if (params.get("casi")) {
+    document.getElementById("inicio").style.display = "none";
+    document.getElementById("casi").style.display = "block";
+}
+
+if (!params.get("amor") && !params.get("casi")) {
+    document.getElementById("inicio").style.display = "block";
+}
+
+// LLUVIA DE CORAZONES
+function crearCorazon() {
+    const corazon = document.createElement("div");
+    corazon.className = "heart";
+    corazon.innerHTML = "❤️";
+    corazon.style.left = Math.random() * 100 + "vw";
+    corazon.style.animationDuration = (2 + Math.random() * 3) + "s";
+    document.body.appendChild(corazon);
+    setTimeout(() => corazon.remove(), 5000);
+}
+setInterval(crearCorazon, 200);
+
+// BOTONES
+function obvio() {
+    window.location.href = "?amor=1";
+}
+
+function si() {
+    const musica = document.getElementById("musica");
+    musica.pause();
+    musica.currentTime = 0;
+    window.location.href = "?casi=1";
+}
+
+function volver() {
+    window.location.href = window.location.pathname;
+}
+</script>
+
+</body>
+</html>
